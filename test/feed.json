@@ -1,0 +1,12 @@
+{
+  "steps": [
+    {
+      "id": "enter",
+      "name": "全屏挑战",
+      "scene": "feed",
+      "gesture": { "type": "tap" },
+      "canvas_point": { "x": 0.5, "y": 0.83 },
+      "expect": { "scene": "detail" }
+    }
+  ]
+}
