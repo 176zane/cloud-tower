@@ -1,5 +1,5 @@
 /// <reference path="./.dy/dy.d.ts" />
-// 云端叠楼：基于抖音小站 1.3.1 官方双场景 Canvas 2D 模板。
+// 堆高高：基于抖音小站官方双场景 Canvas 2D 模板，画面改为卡通风格。
 //   - Feed 页（scenes/feed.js）和详情页（scenes/detail.js）是同一个互动内容实例，共用画布和计分
 //   - Feed 首屏上报后预加载详情分包，两个场景共享同一座塔
 //   - 生命周期只用 dy.onLifecycleChange：注册时同步拿到当前场景，之后切页、切后台、回前台都走它；还没收到场景（null）时按 Feed 处理
@@ -18,7 +18,7 @@ import { createScene as createFeedScene } from './scenes/feed.js';
 const ready = dy.deferFeedReady();
 const requestDetail = () => dy.enterDetail();
 
-const TITLE = '云端叠楼';
+const TITLE = '堆高高';
 const W = 720;
 const H = 1560;
 const MIN_HIT = 88;
@@ -192,14 +192,14 @@ function render() {
     active.render(ctx);
   } else {
     ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.fillStyle = '#101218';
+    ctx.fillStyle = '#7ec8f5';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
   }
   if (wanted !== 'detail' || activeName === wanted || !box) return;
   app.applyDesignTransform(ctx);
-  ctx.fillStyle = '#101218';
+  ctx.fillStyle = '#fff7e8';
   ctx.fillRect(box.left, box.bottom - MIN_HIT, box.right - box.left, MIN_HIT);
-  ctx.fillStyle = '#fff';
+  ctx.fillStyle = '#4a2c1a';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.font = '28px ' + font;

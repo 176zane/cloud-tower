@@ -1,9 +1,37 @@
 {
   "steps": [
     {
-      "id": "enter",
+      "id": "feed-drop",
+      "name": "Feed 点按放下楼层",
+      "scene": "feed",
+      "gesture": { "type": "tap" },
+      "canvas_point": { "x": 0.5, "y": 0.48 },
+      "expect": {
+        "region_change": { "x": 0.03, "y": 0.07, "width": 0.3, "height": 0.12, "min_fraction": 0.03 }
+      }
+    },
+    {
+      "id": "feed-enter-detail",
       "name": "全屏挑战",
       "scene": "feed",
+      "gesture": { "type": "tap" },
+      "canvas_point": { "x": 0.5, "y": 0.83 },
+      "expect": { "scene": "detail" }
+    },
+    {
+      "id": "detail-drop",
+      "name": "详情页继续放下楼层",
+      "scene": "detail",
+      "gesture": { "type": "tap" },
+      "canvas_point": { "x": 0.5, "y": 0.48 },
+      "expect": {
+        "region_change": { "x": 0.03, "y": 0.07, "width": 0.3, "height": 0.12, "min_fraction": 0.03 }
+      }
+    },
+    {
+      "id": "feed-return-reenter",
+      "name": "返回 Feed 后再次点击自绘入口",
+      "scene": "feed-return",
       "gesture": { "type": "tap" },
       "canvas_point": { "x": 0.5, "y": 0.83 },
       "expect": { "scene": "detail" }

@@ -2,9 +2,23 @@ import { drawGame } from './render.js';
 
 const art = {};
 
-// 主包只含四张本地像素图。即使文件损坏也要结束等待，由绘制层提供替代图形。
+// 主包使用本地卡通图。背景是不透明 JPEG，其余精灵是带透明通道的 PNG。
+// 即使文件损坏也要结束等待，由绘制层提供替代图形，避免首屏一直卡住。
+const ART_FILES = {
+  bg: 'art/bg.jpg',
+  floor0: 'art/floor0.png',
+  floor1: 'art/floor1.png',
+  floor2: 'art/floor2.png',
+  hook: 'art/hook.png',
+  heart: 'art/heart.png',
+  'heart-empty': 'art/heart-empty.png',
+  speaker: 'art/speaker.png',
+  'speaker-muted': 'art/speaker-muted.png',
+  base: 'art/base.png',
+};
+
 export function prepareArt() {
-  return Promise.all(['harbor', 'floor0', 'floor1', 'floor2'].map(key =>
+  return Promise.all(Object.entries(ART_FILES).map(([key, src]) =>
     new Promise(resolve => {
       const image = new Image();
       const timeout = setTimeout(resolve, 2500);
@@ -18,7 +32,7 @@ export function prepareArt() {
         console.warn('[贴图] 加载失败', key);
         resolve();
       };
-      image.src = `art/${key}.png`;
+      image.src = src;
     })));
 }
 
