@@ -224,22 +224,7 @@ function podBlock(ctx, art, x, y, w, h, key, rotation = 0) {
   ctx.restore();
 }
 
-// 完美对齐光环：给精准对接的舱段描一圈安静的发光环。
-function alignRing(ctx, x, y, w, h, time) {
-  const pulse = 0.5 + Math.sin(time * 5) * 0.12;
-  ctx.save();
-  ctx.globalAlpha = 0.34 + pulse * 0.22;
-  ctx.strokeStyle = PALE_TEAL;
-  ctx.lineCap = 'round';
-  ctx.lineWidth = 6;
-  roundRect(ctx, x - w / 2 - 9, y - h / 2 - 9, w + 18, h + 18, 46);
-  ctx.stroke();
-  ctx.globalAlpha = 0.5;
-  ctx.lineWidth = 2.5;
-  ctx.strokeStyle = IVORY_BRIGHT;
-  ctx.stroke();
-  ctx.restore();
-}
+// 完美对齐反馈：只靠落地时向外扩散的光环特效（见 world 里的 notice 分支），不给已落舱体加常驻描边。
 
 // 发射台底座：暖象牙平台顶面就是塔的第一节落脚点。
 function launchPad(ctx, art, y, w) {
@@ -304,10 +289,7 @@ function world(ctx, app, layout, art, pressed) {
   if (platformY < 1750) launchPad(ctx, art, platformY, w);
   for (const block of t.blocks) {
     const key = block.pod || PODS[(block.floor - 1) % PODS.length];
-    const bx = screenX(block.x + t.sway);
-    const by = origin + (t.floors - block.floor) * h - lift;
-    podBlock(ctx, art, bx, by, w, h, key);
-    if (block.perfect) alignRing(ctx, bx, by + h / 2, w, h, t.time);
+    podBlock(ctx, art, screenX(block.x + t.sway), origin + (t.floors - block.floor) * h - lift, w, h, key);
   }
   if (t.phase !== 'settle' && t.phase !== 'over') {
     const x = screenX(t.x);
