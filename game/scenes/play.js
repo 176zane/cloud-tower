@@ -6,17 +6,17 @@ const art = {};
 const FILES = {
   sky: 'art/sky.jpg',
   base: 'art/base.png',
-  yarn: 'art/yarn.png',
-  'cat-tabby': 'art/cat-tabby.png',
-  'cat-calico': 'art/cat-calico.png',
-  'cat-ragdoll': 'art/cat-ragdoll.png',
-  'cat-black': 'art/cat-black.png',
-  'cat-siamese': 'art/cat-siamese.png',
-  'cat-white': 'art/cat-white.png',
-  'cat-blue': 'art/cat-blue.png',
-  'cat-pink': 'art/cat-pink.png',
-  'cat-mint': 'art/cat-mint.png',
-  'cat-tuxedo': 'art/cat-tuxedo.png',
+  hub: 'art/hub.png',
+  'pod-flagship': 'art/pod-flagship.png',
+  'pod-ivory': 'art/pod-ivory.png',
+  'pod-teal': 'art/pod-teal.png',
+  'pod-coral': 'art/pod-coral.png',
+  'pod-indigo': 'art/pod-indigo.png',
+  'pod-rose': 'art/pod-rose.png',
+  'pod-sand': 'art/pod-sand.png',
+  'pod-slate': 'art/pod-slate.png',
+  'pod-mint': 'art/pod-mint.png',
+  'pod-plum': 'art/pod-plum.png',
 };
 
 export function prepareArt() {

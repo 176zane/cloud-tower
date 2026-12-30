@@ -18,7 +18,7 @@ import { createScene as createFeedScene } from './scenes/feed.js';
 const ready = dy.deferFeedReady();
 const requestDetail = () => dy.enterDetail();
 
-const TITLE = '猫猫叠叠塔';
+const TITLE = '星际电梯：直达月球';
 const W = 720;
 const H = 1560;
 const MIN_HIT = 88;
@@ -191,14 +191,14 @@ function render() {
     active.render(ctx);
   } else {
     ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.fillStyle = '#ffeef6';
+    ctx.fillStyle = '#1B2347';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
   }
   if (wanted !== 'detail' || activeName === wanted || !box) return;
   app.applyDesignTransform(ctx);
-  ctx.fillStyle = '#ffeef6';
+  ctx.fillStyle = '#1B2347';
   ctx.fillRect(box.left, box.bottom - MIN_HIT, box.right - box.left, MIN_HIT);
-  ctx.fillStyle = '#8a6a63';
+  ctx.fillStyle = '#8E99BF';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.font = '28px ' + font;

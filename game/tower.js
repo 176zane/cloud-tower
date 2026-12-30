@@ -31,9 +31,9 @@ const ROPE = 512;
 const LANDING = 800;
 // 吊臂摆动角频率（原为 5，调慢后手感更从容）。摆动位移与塔身横晃共用同一频率，避免相位错位。
 const SWING_FREQ = 3.8;
-const CAT_KINDS = [
-  'cat-tabby', 'cat-calico', 'cat-ragdoll', 'cat-black', 'cat-siamese',
-  'cat-white', 'cat-blue', 'cat-pink', 'cat-mint', 'cat-tuxedo',
+const POD_KINDS = [
+  'pod-flagship', 'pod-ivory', 'pod-teal', 'pod-coral', 'pod-indigo',
+  'pod-rose', 'pod-sand', 'pod-slate', 'pod-mint', 'pod-plum',
 ];
 
 // 上游用楼层左边界计算碰撞。返回 0 等待、1 落空、2/3 左右翻落、4 普通、5 完美。
@@ -84,8 +84,8 @@ export class Tower {
     this.rotation = this.age = this.velocity = 0;
     this.variation = Math.random() * 5;
     this.direction = Math.random() < 0.5 ? 1 : -1;
-    // 复用本轮的随机摆动相位派生花色，不额外消耗随机数，避免扰动物理随机序列。
-    this.cat = CAT_KINDS[(Math.floor(this.variation) + this.floors) % CAT_KINDS.length];
+    // 复用本轮的随机摆动相位派生舱体涂装，不额外消耗随机数，避免扰动物理随机序列。
+    this.pod = POD_KINDS[(Math.floor(this.variation) + this.floors) % POD_KINDS.length];
     this.swing();
   }
 
@@ -162,7 +162,7 @@ export class Tower {
     const points = 25 + 25 * this.combo;
     this.score += points;
     this.floors++;
-    this.blocks.push({ x: this.x - this.sway, perfect, floor: this.floors, cat: this.cat });
+    this.blocks.push({ x: this.x - this.sway, perfect, floor: this.floors, pod: this.pod });
     if (this.blocks.length > 10) this.blocks.shift();
     this.pan = Math.min(540, Math.max(180, this.x)) - this.x;
     this.hard ||= this.x < BLOCK * 0.2 || this.x > WIDTH - BLOCK * 0.1;
