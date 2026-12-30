@@ -32,8 +32,8 @@ const LANDING = 800;
 // 吊臂摆动角频率（原为 5，调慢后手感更从容）。摆动位移与塔身横晃共用同一频率，避免相位错位。
 const SWING_FREQ = 3.8;
 const POD_KINDS = [
-  'pod-flagship', 'pod-ivory', 'pod-teal', 'pod-coral', 'pod-indigo',
-  'pod-rose', 'pod-sand', 'pod-slate', 'pod-mint', 'pod-plum',
+  'pod-flagship', 'pod-orbiter', 'pod-twin', 'pod-spire', 'pod-liner',
+  'pod-saucer', 'pod-prism', 'pod-tank', 'pod-core', 'pod-ring',
 ];
 
 // 上游用楼层左边界计算碰撞。返回 0 等待、1 落空、2/3 左右翻落、4 普通、5 完美。

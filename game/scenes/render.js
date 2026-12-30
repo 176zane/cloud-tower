@@ -13,8 +13,8 @@ const PALE_TEAL = '#BFE3DB';
 const LINE = '#7FA8B8';
 // 塔身与磁力缆共用的舱段涂装，每节沿用对接时的舱体。
 const PODS = [
-  'pod-flagship', 'pod-ivory', 'pod-teal', 'pod-coral', 'pod-indigo',
-  'pod-rose', 'pod-sand', 'pod-slate', 'pod-mint', 'pod-plum',
+  'pod-flagship', 'pod-orbiter', 'pod-twin', 'pod-spire', 'pod-liner',
+  'pod-saucer', 'pod-prism', 'pod-tank', 'pod-core', 'pod-ring',
 ];
 
 // 分数换算高度：1 分 = 10 米，普通对接爬升 250 m。
