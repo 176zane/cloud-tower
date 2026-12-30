@@ -29,6 +29,12 @@ export const HEIGHT = BLOCK * 0.71;
 const HALF = BLOCK / 2;
 const ROPE = 512;
 const LANDING = 800;
+// 吊臂摆动角频率（原为 5，调慢后手感更从容）。摆动位移与塔身横晃共用同一频率，避免相位错位。
+const SWING_FREQ = 3.8;
+const CAT_KINDS = [
+  'cat-tabby', 'cat-calico', 'cat-ragdoll', 'cat-black', 'cat-siamese',
+  'cat-white', 'cat-blue', 'cat-pink', 'cat-mint', 'cat-tuxedo',
+];
 
 // 上游用楼层左边界计算碰撞。返回 0 等待、1 落空、2/3 左右翻落、4 普通、5 完美。
 export const checkCollision = (block, line) => {
@@ -51,7 +57,7 @@ function swingAngle(floors, hard, time, variation) {
   const base = hard ? 90 : floors < 10 ? 30 : floors < 20 ? 60 : 80;
   const speed = hard ? 1.1 : floors < 1 ? 0 : floors < 10 ? 1 :
     floors < 20 ? 0.8 : floors < 30 ? 0.7 : 0.74;
-  return (base + variation) * Math.PI / 180 * Math.sin(time * 5 * speed);
+  return (base + variation) * Math.PI / 180 * Math.sin(time * SWING_FREQ * speed);
 }
 
 export class Tower {
@@ -78,6 +84,8 @@ export class Tower {
     this.rotation = this.age = this.velocity = 0;
     this.variation = Math.random() * 5;
     this.direction = Math.random() < 0.5 ? 1 : -1;
+    // 复用本轮的随机摆动相位派生花色，不额外消耗随机数，避免扰动物理随机序列。
+    this.cat = CAT_KINDS[(Math.floor(this.variation) + this.floors) % CAT_KINDS.length];
     this.swing();
   }
 
@@ -111,7 +119,7 @@ export class Tower {
     this.time += dt;
     const n = this.floors;
     const amplitude = n < 5 ? 0 : n < 13 ? 0.001 : n < 23 ? 0.002 : 0.003;
-    this.sway += Math.cos(this.time * 5) * amplitude * WIDTH * dt * 60;
+    this.sway += Math.cos(this.time * SWING_FREQ) * amplitude * WIDTH * dt * 60;
     if (this.phase === 'swing') {
       this.swing();
     } else if (this.phase === 'settle') {
@@ -154,7 +162,7 @@ export class Tower {
     const points = 25 + 25 * this.combo;
     this.score += points;
     this.floors++;
-    this.blocks.push({ x: this.x - this.sway, perfect, floor: this.floors });
+    this.blocks.push({ x: this.x - this.sway, perfect, floor: this.floors, cat: this.cat });
     if (this.blocks.length > 10) this.blocks.shift();
     this.pan = Math.min(540, Math.max(180, this.x)) - this.x;
     this.hard ||= this.x < BLOCK * 0.2 || this.x > WIDTH - BLOCK * 0.1;

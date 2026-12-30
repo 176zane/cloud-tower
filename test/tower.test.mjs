@@ -53,7 +53,8 @@ test('长局中只保留可见楼层，帧率不改变判定', (context) => {
     for (let round = 0; round < 5; round++) {
       const t = new Tower();
       for (let i = 0; i < 40; i++) {
-        for (let j = 0; j < 2 * fps && Math.abs(t.x - t.top) > 38; j++) t.tick(1 / fps);
+        // 摆动周期调慢后，等待窗口和落点容差同步放宽，保证每种帧率都能等到接近居中的时机。
+        for (let j = 0; j < 4 * fps && Math.abs(t.x - t.top) > 30; j++) t.tick(1 / fps);
         assert.ok(t.top > 90 && t.top < 630, `楼顶越界 ${t.top}`);
         assert.ok(t.release());
         for (let j = 0; j < fps * 2 && t.phase !== 'swing'; j++) t.tick(1 / fps);

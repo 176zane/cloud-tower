@@ -2,9 +2,25 @@ import { drawGame } from './render.js';
 
 const art = {};
 
-// 主包只含四张本地像素图。即使文件损坏也要结束等待，由绘制层提供替代图形。
+// 主包只含一套粉彩猫咪贴图。即使文件损坏也要结束等待，由绘制层提供替代图形。
+const FILES = {
+  sky: 'art/sky.jpg',
+  base: 'art/base.png',
+  yarn: 'art/yarn.png',
+  'cat-tabby': 'art/cat-tabby.png',
+  'cat-calico': 'art/cat-calico.png',
+  'cat-ragdoll': 'art/cat-ragdoll.png',
+  'cat-black': 'art/cat-black.png',
+  'cat-siamese': 'art/cat-siamese.png',
+  'cat-white': 'art/cat-white.png',
+  'cat-blue': 'art/cat-blue.png',
+  'cat-pink': 'art/cat-pink.png',
+  'cat-mint': 'art/cat-mint.png',
+  'cat-tuxedo': 'art/cat-tuxedo.png',
+};
+
 export function prepareArt() {
-  return Promise.all(['harbor', 'floor0', 'floor1', 'floor2'].map(key =>
+  return Promise.all(Object.keys(FILES).map(key =>
     new Promise(resolve => {
       const image = new Image();
       const timeout = setTimeout(resolve, 2500);
@@ -18,7 +34,7 @@ export function prepareArt() {
         console.warn('[贴图] 加载失败', key);
         resolve();
       };
-      image.src = `art/${key}.png`;
+      image.src = FILES[key];
     })));
 }
 
@@ -62,20 +78,18 @@ export function createPlayScene(feed) {
     const safe = app.safe || app.box;
     const top = safe.top + 8;
     const band = app.centeredBand(top, top + 92);
-    const sound = { cx: band.cx, cy: top + 44, width: 88, height: 88 };
     const button = (width, y) => app.placeCenteredHitbox({
       width, height: 96, preferredY: y, hardMinWidth: 150, bottomGap: 16,
     });
     const entry = feed ? button(312, safe.bottom - 72) : null;
     const bottom = entry ? entry.cy - 62 : safe.bottom - 16;
     const restart = button(310, top + (bottom - top) * 0.78);
-    layout = { top, bottom, entry, restart, band, sound };
+    layout = { top, bottom, entry, restart, band };
   }
 
   function target(point) {
     if (!layout || !app.isPointInteractive(point)) return null;
     if (inside(point, layout.entry)) return 'entry';
-    if (inside(point, layout.sound)) return 'sound';
     if (app.store.tower.phase === 'over') return inside(point, layout.restart) ? 'restart' : null;
     return 'drop';
   }
@@ -110,15 +124,11 @@ export function createPlayScene(feed) {
       if (!action || action !== target(point)) return;
       const store = app.store;
       if (action === 'entry') return 'enter-detail';
-      if (action === 'sound') {
-        store.muted = !store.muted;
-        if (store.muted) stopSounds();
-        else playTone('land');
-      } else if (action === 'restart') {
+      if (action === 'restart') {
         store.tower.reset();
         store.notice = null;
         app.invalidate();
-      } else if (store.tower.release() && !store.muted) playTone('drop');
+      } else if (store.tower.release()) playTone('drop');
     },
     render(ctx) {
       drawGame(ctx, app, layout, art, press?.action);
