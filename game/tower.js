@@ -49,7 +49,8 @@ export const checkCollision = (block, line) => {
 // 沿用原作的分段难度；由绝对时间求摆角，避免 120 Hz 设备上吊臂加速。
 function swingAngle(floors, hard, time, variation) {
   const base = hard ? 90 : floors < 10 ? 30 : floors < 20 ? 60 : 80;
-  const speed = hard ? 1.1 : floors < 1 ? 0 : floors < 10 ? 1 :
+  // 前 10 层放慢摆速，落点更好判断；自检点按也有足够的落空窗口。
+  const speed = hard ? 1.1 : floors < 1 ? 0 : floors < 10 ? 0.35 :
     floors < 20 ? 0.8 : floors < 30 ? 0.7 : 0.74;
   return (base + variation) * Math.PI / 180 * Math.sin(time * 5 * speed);
 }
@@ -63,6 +64,8 @@ export class Tower {
   reset() {
     this.score = this.floors = this.misses = this.combo = 0;
     this.scroll = this.sway = this.time = 0;
+    // 摆动相位单独计时，避免跟开局累计时间绑在一起。
+    this.swingTime = 0;
     this.hard = false;
     this.blocks = [];
     this.rope = ROPE;
@@ -76,13 +79,15 @@ export class Tower {
   spawn() {
     this.phase = 'swing';
     this.rotation = this.age = this.velocity = 0;
+    // 每次出夹都从中间开始摆，玩家能按同一节奏判断落点。
+    this.swingTime = 0;
     this.variation = Math.random() * 5;
     this.direction = Math.random() < 0.5 ? 1 : -1;
     this.swing();
   }
 
   swing() {
-    const angle = this.direction * swingAngle(this.floors, this.hard, this.time, this.variation);
+    const angle = this.direction * swingAngle(this.floors, this.hard, this.swingTime, this.variation);
     // 高层摆角增大，缩短有效吊绳，保证竖屏仍能看到两端的楼块。
     const radius = this.floors < 10 && !this.hard ? this.rope : this.rope * 0.55;
     this.x = WIDTH / 2 + Math.sin(angle) * radius;
@@ -109,6 +114,7 @@ export class Tower {
   advance(dt) {
     this.age += dt;
     this.time += dt;
+    this.swingTime += dt;
     const n = this.floors;
     const amplitude = n < 5 ? 0 : n < 13 ? 0.001 : n < 23 ? 0.002 : 0.003;
     this.sway += Math.cos(this.time * 5) * amplitude * WIDTH * dt * 60;
